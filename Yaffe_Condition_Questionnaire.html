@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Yaffe condition page questionnaire</title>
+<meta name="claude:search" content="A step-by-step questionnaire for a hand surgeon to answer questions about ten condition pages on his website. One condition per screen with a progress bar, answers saved as you go, and a final review screen to email or download the answers. Clean teal and slate styling, like a guided intake form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: calm, clinical, respectful of a surgeon's time
+   IDEA: a guided patient-intake clipboard, turned around for the doctor
+   PICTURE: the form itself, one condition per screen, with a progress rail
+   COLOUR and TYPE: PracticeBeat teal on white, slate ink; Space Grotesk + Inter
+   LAYOUT: one calm column, sticky progress, big next button */
+:root{color-scheme:light dark;--bg:light-dark(#F5F7F6,#0F1A20);--card:light-dark(#FFFFFF,#172630);--ink:light-dark(#1E2B37,#E8EFEE);--soft:light-dark(#4A5866,#A9BAC4);--line:light-dark(#D9E2DE,#2A3C47);--teal:light-dark(#0E7A66,#4FC9A9);--tealbg:light-dark(#E6F4EF,#123A33);--btn:#16A085;--btnink:#FFFFFF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:18px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.topin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.brand{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:var(--teal);white-space:nowrap}
+.bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--btn);transition:width .35s ease}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 120px}
+.step{display:none}.step.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
+.kicker{font-size:14px;font-weight:600;color:var(--teal);margin:0 0 8px}
+.lead{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-top:24px}
+.why{background:var(--tealbg);border-radius:12px;padding:12px 16px;margin-top:16px;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:22px;color:var(--teal)}
+.q{margin-top:22px}.q:first-child{margin-top:0}
+label{display:block;font-weight:600;margin-bottom:8px}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+textarea,input[type=text]{width:100%;font:16px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.radios{display:flex;gap:12px;flex-wrap:wrap}
+.radios label{display:flex;align-items:center;gap:8px;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(5vw,16px)}
+.navin{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+button,.btn{font:600 16px Inter,Arial,sans-serif;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.primary{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.grow{flex:1}.saved{font-size:13px;color:var(--soft)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.jump button{min-height:40px;padding:0 14px;font-size:14px;font-weight:400}
+.jump button.done{border-color:var(--teal);color:var(--teal);font-weight:600}
+.rev h3{margin-top:24px}.rev p{margin:6px 0 0;white-space:pre-wrap}.rev .empty{color:var(--soft);font-style:italic}
+.send{display:grid;gap:12px;margin-top:20px}
+.msg{font-size:15px;color:var(--teal);min-height:24px;margin-top:8px}
+.addr{font-weight:600;user-select:all}
+@media(max-width:600px){.brand{display:none}.nav button{padding:0 14px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin"><span class="brand">PracticeBeat</span><div class="bar" aria-hidden="true"><i id="bar"></i></div><span class="count" id="count"></span></div></div>
+<main id="steps"></main>
+<div class="nav"><div class="navin">
+<button id="back" type="button">Back</button>
+<span class="grow saved" id="saved" aria-live="polite"></span>
+<button id="next" class="primary" type="button">Start</button>
+</div></div>
+<script>
+{
+const TO='rebecca.kelley@treatspace.com';
+const KEY='yaffe-q-v1';
+const pages=[
+{t:'Carpal tunnel syndrome',s:'carpal tunnel surgery',v:'49,500',p:'13.5',why:'Already #4 for “carpal tunnel surgery” in Schaumburg and close to page 1.',q:['What do patients usually say when they first describe their symptoms to you?','When do you recommend surgery, and when do you try splints or injections first?','Do you perform endoscopic, open, or both? How do you decide which fits a patient?','What do you tell patients who worry about recovery time or going back to work?']},
+{t:'Trigger finger',s:'trigger finger treatment',v:'40,500',p:'16.7',why:'Large demand, and the page has climbed from position 40 since October.',q:['Who do you see trigger finger in most often (age, work, conditions like diabetes)?','How often does an injection solve it, and when do you move to a release?','How long does recovery from a release usually take in your practice?','What is one thing you wish patients knew before waiting months to come in?']},
+{t:'Tennis elbow',s:'tennis elbow treatment',v:'60,500',p:'13.8',why:'The biggest search on the list, just off page 1.',q:['Most tennis elbow patients don’t play tennis. Who do you actually see with it?','What treatments do you start with, and what results do patients typically see?','Where do biologic injections such as PRP fit in your approach, if at all?','When is surgery worth considering, and how often does it come to that?']},
+{t:'Ganglion cysts and hand masses',s:'ganglion cyst treatment',v:'27,100',p:'48',why:'High demand, led by large health sites, so a surgeon’s own voice is the edge.',q:['What is the most common worry patients bring in about a lump on the hand or wrist?','When do you recommend watching a cyst, draining it, or removing it?','Do you remove any wrist ganglions arthroscopically? What is the advantage for the patient?','What home remedies or myths do you hear about, and what do you tell patients?']},
+{t:'Distal radius fracture (broken wrist)',s:'distal radius fracture',v:'14,800',p:'39',why:'Its broken-wrist blog is already a top-three page on your site.',q:['How do you decide between a cast and surgery for a broken wrist?','What do you see most often in Chicago winters (falls on ice, sports)?','What should patients expect in the first six weeks, and when do they regain grip strength?','What is the biggest mistake you see after a wrist fracture that slows recovery?']},
+{t:'Golfer’s elbow',s:'golfers elbow treatment',v:'14,800',p:'24.1',why:'Steady impressions, currently on page 3.',q:['How do you tell golfer’s elbow apart from other inner-elbow pain, such as ulnar nerve problems?','What activities or jobs bring the most golfer’s elbow patients to you?','What does your treatment path look like, from first visit to full recovery?','What can golfers and other athletes do to keep it from coming back?']},
+{t:'Base of thumb (CMC) arthritis',s:'thumb arthritis treatment',v:'12,100',p:'36.7',why:'Your own technique is a story no competitor can tell.',q:['How would you describe your single-incision technique and removable splint to a patient?','How is your approach different from the standard procedure, and what does it mean for recovery?','What daily tasks do patients tell you they can do again after treatment?','What non-surgical options do you recommend first, and when is it time for surgery?']},
+{t:'Wrist sprain and ligament injuries',s:'wrist sprain treatment',v:'9,900',p:'46',why:'Its sprained-wrist blog drew 16,784 Google impressions in four weeks.',q:['How do you tell a bad sprain from a ligament tear or a missed fracture, such as a scaphoid fracture?','What signs mean someone should see a hand surgeon instead of waiting it out?','What happens when a ligament injury goes untreated, in your experience?','What does recovery look like for a typical sprain versus a ligament repair?']},
+{t:'Wrist tendonitis',s:'wrist tendonitis treatment',v:'9,900',p:'34.9',why:'A new page whose blog already ranks #17 and is growing.',q:['What types of wrist tendonitis do you see most, such as de Quervain’s in new parents?','Which treatments work best for your patients: rest, splints, therapy or injections?','When does wrist tendonitis need a procedure?','What everyday habits do you advise patients to change?']},
+{t:'Hand and finger fractures',s:'broken finger treatment',v:'2,400',p:'not yet showing',why:'Its broken-thumb blog is the #1 page on your site.',q:['Which finger and thumb fractures can heal in a splint, and which need surgery?','What do patients get wrong when they think a finger is “just jammed”?','How quickly should someone see a hand surgeon after a finger or thumb injury?','What do you do to protect motion and avoid stiffness while a fracture heals?']}
+];
+const general=['In a sentence or two, what is your philosophy of care for hand and upper-extremity patients?','What in your training or experience shapes how you treat these conditions?','What do you do differently from a general orthopedist when a patient comes in with hand or wrist pain?','When should someone see a hand surgeon instead of waiting or seeing their primary care doctor?','What do patients tell you most often at their final visit?','Is there anything we should never say on your pages, such as claims or treatments you don’t offer?'];
+
+let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=(id,q,hint)=>`<div class="q"><label for="${id}">${esc(q)}${hint?` <span class="hint">${esc(hint)}</span>`:''}</label><textarea id="${id}" data-k="${id}" placeholder="A few sentences or bullet points is plenty"></textarea></div>`;
+
+const steps=[];
+steps.push(`<section class="step"><p class="kicker">For Dr. Mark A. Yaffe · about 20 to 30 minutes</p><h1>Help us put your voice on your condition pages</h1><p class="lead">Your answers become quotes and short sections on the 10 condition pages with the most room to grow. Google, AI tools and patients all favor pages that show a surgeon’s first-hand experience.</p>
+<div class="facts"><div class="fact"><b>10 pages</b>4 questions each, one page per screen</div><div class="fact"><b>Saved as you go</b>Close this and come back on the same computer</div><div class="fact"><b>You approve</b>Every quote comes back to you before it goes live</div></div>
+<div class="card"><h3>Before you start</h3><p>Describe patterns you see, not individual patients: please leave out names, dates or details that could identify someone. Skip any question you don’t have a view on. Short answers are fine.</p></div></section>`);
+pages.forEach((pg,i)=>{steps.push(`<section class="step"><p class="kicker">Condition page ${i+1} of 10</p><h2>${esc(pg.t)}</h2><div class="why"><b>Why this page:</b> ${esc(pg.why)} Main search: “${esc(pg.s)}”, ${esc(pg.v)} searches a month. Google position today: ${esc(pg.p)}.</div><div class="card">${pg.q.map((q,j)=>box(`p${i}q${j}`,q)).join('')}</div></section>`)});
+steps.push(`<section class="step"><p class="kicker">Almost done</p><h2>A few questions for every page</h2><p class="lead">We can use these across all 10 pages and on your profile.</p><div class="card">${general.map((q,j)=>box(`g${j}`,q)).join('')}</div></section>`);
+steps.push(`<section class="step"><p class="kicker">Last step</p><h2>How should we credit you?</h2><div class="card"><div class="q"><label>May we quote you by name on these pages?</label><div class="radios"><label><input type="radio" name="quote" value="Yes" data-k="quote"> Yes</label><label><input type="radio" name="quote" value="No" data-k="quote"> No</label></div></div>
+<div class="q"><label for="title">How should your name, title and certifications appear? <span class="hint">For example: Dr. Mark A. Yaffe, hand and upper-extremity surgeon</span></label><input type="text" id="title" data-k="title"></div>
+<div class="q"><label for="other">Anything else you’d like us to know?</label><textarea id="other" data-k="other"></textarea></div></div></section>`);
+steps.push(`<section class="step" id="final"><p class="kicker">Review and send</p><h2>Send your answers to PracticeBeat</h2><p class="lead">Check your answers below, then email them to us. Your answers stay on this computer until you send them.</p>
+<div class="card"><div class="send"><button class="primary" id="email" type="button">Copy answers and open email</button><button id="dl" type="button">Download answers as a file</button><button id="copy" type="button">Copy answers only</button></div>
+<p class="msg" id="msg" role="status"></p><p class="hint">Send to <span class="addr">${esc(TO)}</span>. If your email doesn’t open, paste the copied answers into a new email, or attach the downloaded file.</p></div>
+<div class="jump" id="jump"></div><div class="card rev" id="rev"></div></section>`);
+
+const root=document.getElementById('steps');root.innerHTML=steps.join('');
+const els=[...root.querySelectorAll('.step')];
+let cur=0;try{cur=Math.min(+localStorage.getItem(KEY+'-step')||0,els.length-1)}catch(e){}
+
+root.querySelectorAll('[data-k]').forEach(el=>{
+  const k=el.dataset.k;
+  if(el.type==='radio'){el.checked=data[k]===el.value}else if(data[k])el.value=data[k];
+  el.addEventListener(el.type==='radio'?'change':'input',()=>{data[k]=el.value;save()});
+});
+let t;function save(){try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'-step',cur)}catch(e){}
+  const s=document.getElementById('saved');s.textContent='Saved';clearTimeout(t);t=setTimeout(()=>s.textContent='',1600)}
+
+const answered=i=>pages[i].q.some((_,j)=>(data[`p${i}q${j}`]||'').trim());
+function text(){
+  const L=['Dr. Mark A. Yaffe: condition page questionnaire','Sent '+new Date().toLocaleDateString(),''];
+  pages.forEach((pg,i)=>{L.push(`== ${i+1}. ${pg.t} ==`);pg.q.forEach((q,j)=>{L.push('Q: '+q);L.push('A: '+((data[`p${i}q${j}`]||'').trim()||'(skipped)'));L.push('')})});
+  L.push('== Questions for every page ==');general.forEach((q,j)=>{L.push('Q: '+q);L.push('A: '+((data['g'+j]||'').trim()||'(skipped)'));L.push('')});
+  L.push('== Credit ==','Quote by name: '+(data.quote||'(not answered)'),'Name and title: '+((data.title||'').trim()||'(not answered)'),'Anything else: '+((data.other||'').trim()||'(none)'));
+  return L.join('\n');
+}
+function review(){
+  document.getElementById('jump').innerHTML=pages.map((pg,i)=>`<button type="button" data-go="${i+1}" class="${answered(i)?'done':''}">${answered(i)?'✓ ':''}${esc(pg.t)}</button>`).join('');
+  const r=[];
+  pages.forEach((pg,i)=>{r.push(`<h3>${i+1}. ${esc(pg.t)}</h3>`);pg.q.forEach((q,j)=>{const a=(data[`p${i}q${j}`]||'').trim();r.push(`<p><b>${esc(q)}</b></p><p class="${a?'':'empty'}">${a?esc(a):'Skipped'}</p>`)})});
+  r.push('<h3>Questions for every page</h3>');general.forEach((q,j)=>{const a=(data['g'+j]||'').trim();r.push(`<p><b>${esc(q)}</b></p><p class="${a?'':'empty'}">${a?esc(a):'Skipped'}</p>`)});
+  r.push(`<h3>Credit</h3><p>Quote by name: ${esc(data.quote||'not answered')}</p><p>Name and title: ${esc((data.title||'').trim()||'not answered')}</p>`);
+  document.getElementById('rev').innerHTML=r.join('');
+}
+function show(i){
+  cur=Math.max(0,Math.min(i,els.length-1));
+  els.forEach((e,n)=>e.classList.toggle('on',n===cur));
+  document.getElementById('bar').style.width=(cur/(els.length-1)*100)+'%';
+  document.getElementById('count').textContent=cur===0?'Welcome':cur<=10?`Page ${cur} of 10`:cur===els.length-1?'Review':'Final questions';
+  document.getElementById('back').style.visibility=cur===0?'hidden':'visible';
+  const n=document.getElementById('next');n.style.display=cur===els.length-1?'none':'';n.textContent=cur===0?'Start':cur===els.length-2?'Review my answers':'Next';
+  if(cur===els.length-1)review();
+  try{localStorage.setItem(KEY+'-step',cur)}catch(e){}
+  window.scrollTo({top:0});
+}
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+document.getElementById('back').addEventListener('click',()=>show(cur-1));
+root.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)show(+g.dataset.go)});
+const msg=m=>{document.getElementById('msg').textContent=m};
+async function copy(){try{await navigator.clipboard.writeText(text());return true}catch(e){return false}}
+document.getElementById('copy').addEventListener('click',async()=>{msg(await copy()?'Answers copied. Paste them into an email to '+TO+'.':'Copy didn’t work here. Use Download instead.')});
+document.getElementById('email').addEventListener('click',async()=>{
+  const ok=await copy(),body=text();
+  const short=body.length<1800?body:'My answers are pasted below (or attached).\n\n';
+  location.href=`mailto:${TO}?subject=${encodeURIComponent('Dr. Yaffe condition page questionnaire')}&body=${encodeURIComponent(short)}`;
+  msg(ok?'Your answers are copied. If the email is empty, paste them in before sending.':'If your email didn’t open, use Download and attach the file.');
+});
+document.getElementById('dl').addEventListener('click',()=>{
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download='Dr-Yaffe-questionnaire-answers.txt';document.body.appendChild(a);a.click();a.remove();msg('Downloaded. Attach the file to an email to '+TO+'.')}
+  catch(e){msg('Download isn’t available here. Use Copy instead.')}
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+show(cur);
+}
+</script>
+</body>
+</html>
