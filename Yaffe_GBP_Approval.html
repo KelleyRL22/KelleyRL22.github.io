@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Yaffe Google profile approval</title>
+<meta name="claude:search" content="A step-by-step approval page for a medical practice's Google Business Profile plan: a six-month posting schedule and HIPAA-compliant replies to low-star reviews. Each post and reply has Approve and Request a change buttons, then a sign-off and review screen to email or download the decisions. Teal and slate styling like a guided intake form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* VOICE: calm, clinical, quick to approve
+   IDEA: a sign-off sheet a physician initials line by line
+   PICTURE: the approval cards themselves, each with Approve / Request a change
+   COLOUR and TYPE: PracticeBeat teal on white, slate ink; Space Grotesk + Inter
+   LAYOUT: one calm column, sticky progress, big next button */
+:root{color-scheme:light dark;--bg:light-dark(#F5F7F6,#0F1A20);--card:light-dark(#FFFFFF,#172630);--ink:light-dark(#1E2B37,#E8EFEE);--soft:light-dark(#4A5866,#A9BAC4);--line:light-dark(#D9E2DE,#2A3C47);--teal:light-dark(#0E7A66,#4FC9A9);--tealbg:light-dark(#E6F4EF,#123A33);--warn:light-dark(#B45A12,#F0A35E);--warnbg:light-dark(#FBEFE4,#3A2614);--btn:#16A085;--btnink:#FFFFFF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:19px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+.topin{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.brand{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:var(--teal);white-space:nowrap}
+.bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--btn);transition:width .35s ease}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px) 120px}
+.step{display:none}.step.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.step.on{animation:none}.bar i{transition:none}}
+.kicker{font-size:14px;font-weight:600;color:var(--teal);margin:0 0 8px}
+.lead{font-size:18px;color:var(--soft);margin:16px 0 0;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px);margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:24px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:22px;color:var(--teal)}
+.item.ok{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+.item.chg{border-color:var(--warn);box-shadow:inset 4px 0 0 var(--warn)}
+.meta{font-size:14px;color:var(--soft);margin:0 0 6px}
+.item p{margin:8px 0 0}
+.reply{background:var(--tealbg);border-radius:10px;padding:14px 16px;margin-top:12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.state{font-size:14px;font-weight:600}.ok .state{color:var(--teal)}.chg .state{color:var(--warn)}
+.note{display:none;margin-top:12px}.chg .note{display:block}
+ul.rules{margin:12px 0 0;padding-left:22px}ul.rules li{margin:6px 0}
+label{display:block;font-weight:600;margin-bottom:8px}
+.hint{font-weight:400;color:var(--soft);font-size:14px}
+.q{margin-top:20px}.q:first-child{margin-top:0}
+textarea,input[type=text]{width:100%;font:16px/1.5 Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{min-height:90px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;border:1px solid var(--line);border-radius:10px;padding:12px 16px;cursor:pointer;background:var(--bg);margin-top:16px}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:#16A085}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(5vw,16px)}
+.navin{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+button{font:600 16px Inter,Arial,sans-serif;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.sm{min-height:44px;font-size:15px;padding:0 16px}
+.primary{background:var(--btn);border-color:var(--btn);color:var(--btnink)}
+.ghost{background:transparent}
+.grow{flex:1}.saved{font-size:13px;color:var(--soft)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.sum b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:28px}
+.rev h3{margin-top:22px}.rev p{margin:6px 0 0;white-space:pre-wrap}.rev .chgt{color:var(--warn)}.rev .okt{color:var(--teal)}.rev .pend{color:var(--soft);font-style:italic}
+.send{display:grid;gap:12px;margin-top:16px}
+.msg{font-size:15px;color:var(--teal);min-height:24px;margin-top:8px}
+.addr{font-weight:600;user-select:all}
+@media(max-width:600px){.brand{display:none}.nav button{padding:0 14px}.sum b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="topin"><span class="brand">PracticeBeat</span><div class="bar" aria-hidden="true"><i id="bar"></i></div><span class="count" id="count"></span></div></div>
+<main id="steps"></main>
+<div class="nav"><div class="navin">
+<button id="back" type="button">Back</button>
+<span class="grow saved" id="saved" aria-live="polite"></span>
+<button id="next" class="primary" type="button">Start</button>
+</div></div>
+<script>
+{
+const TO='rebecca.kelley@treatspace.com';
+const KEY='yaffe-gbp-v1';
+const PHONE='(847) 285-4200';
+const posts=[
+['January','Winter falls and broken wrists','Icy sidewalks mean more wrist fractures; know when a wrist injury needs a hand surgeon','Broken wrist blog'],
+['January','Do I need a hand doctor?','The hand and wrist symptoms that shouldn’t wait, and what a hand surgeon can do without surgery','January blog'],
+['February','Thumb-side wrist pain (de Quervain’s)','Common in new parents and heavy phone users; splints and simple changes often help','Wrist tendonitis page'],
+['February','Thumb base arthritis','How your single-incision approach and removable splint work, and who it may help','Thumb (CMC) arthritis page'],
+['March','Jammed finger or mallet finger?','Spring sports start; a drooping fingertip needs prompt care, not tape','March blog'],
+['March','Your first visit with a hand surgeon','What happens at the first appointment and what to bring','First visit guide'],
+['April','Carpal tunnel: when splints aren’t enough','Signs it’s time for a hand surgeon, and what treatment and recovery look like','Carpal tunnel page'],
+['April','Meet Dr. Yaffe','Your training, your approach and the three offices where you see patients (uses the new office photos)','Your profile page'],
+['May','Golf and pickleball season elbows','Tennis elbow and golfer’s elbow: what causes them and how they’re treated','Tennis elbow and golfer’s elbow pages'],
+['May','Trigger finger','A finger that catches or locks is common and very treatable','Trigger finger page'],
+['June','A lump on your hand or wrist','Most are ganglion cysts; when to watch one and when to have it checked','Ganglion cyst page'],
+['June','Work injuries to the hand and arm','Care for workplace hand, wrist and elbow injuries, including workers’ compensation cases','Independent medical exams page']
+];
+const replies=[
+['Long wait times',`Thank you for taking the time to share this. I know your time is valuable, and my team and I are always working to keep wait times down. I’d welcome the chance to hear more. Please call my office at ${PHONE} and ask for the office manager.`],
+['Scheduling or reaching the office by phone',`Thank you for the feedback. Being easy to reach matters to me, and I’m sorry this was frustrating. I’d like to understand what happened and make it easier next time. Please contact my office manager at ${PHONE}.`],
+['Billing or insurance',`Thank you for letting me know. Billing and insurance questions can be confusing, and my team wants to help sort them out. For privacy, I can’t discuss details here, but my billing team is glad to talk with you directly at ${PHONE}.`],
+['Felt rushed or wanted more communication',`Thank you for sharing this. I want everyone who contacts my office to feel heard and to leave with their questions answered. I’d appreciate the chance to talk with you. Please reach my office manager at ${PHONE}.`],
+['Unhappy with a result',`Thank you for your feedback. I take every concern seriously, and for privacy reasons I can’t discuss any specifics here. I’d welcome the chance to talk with you directly. Please call my office at ${PHONE} and ask for the office manager.`],
+['Front desk or staff experience',`Thank you for your feedback. I expect every member of my team to be courteous and helpful, and I’ll share your feedback with my staff. If you’d like to talk further, please call my office manager at ${PHONE}.`],
+['Mixed 3-star review',`Thank you for your feedback, including what went well and where we can do better. I’ll use your comments to keep improving. If you’d like to share more, please reach my office at ${PHONE}.`],
+['Star rating with no comment',`Thank you for your rating. I’m always looking to improve and would welcome any feedback you’re willing to share. Please call my office at ${PHONE}.`]
+];
+const rules=['Never confirm or deny that the reviewer is or was a patient.','Never mention a condition, treatment, visit date, procedure or outcome.','Don’t use the reviewer’s name, and don’t argue with or correct what they wrote.','Thank them, acknowledge the concern in general terms, and invite them to contact the office privately.','Keep it short and calm, written in your voice and signed “Mark Yaffe, MD.”','Never offer refunds, discounts or anything in exchange for changing a review.'];
+
+let data={};try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const acts=id=>`<div class="acts"><button type="button" class="sm" data-ok="${id}">Approve</button><button type="button" class="sm ghost" data-chg="${id}">Request a change</button><span class="state" id="st-${id}"></span></div><div class="note"><label for="n-${id}">What should change?</label><textarea id="n-${id}" data-k="n-${id}" placeholder="Describe the change, or rewrite it the way you’d like it"></textarea></div>`;
+const postCard=i=>{const p=posts[i];return `<div class="card item" id="it-p${i}"><p class="meta">${esc(p[0])} · links to ${esc(p[3])}</p><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p>${acts('p'+i)}</div>`};
+const replyCard=i=>{const r=replies[i];return `<div class="card item" id="it-r${i}"><p class="meta">Template ${i+1} of 8</p><h3>${esc(r[0])}</h3><div class="reply">${esc(r[1])}<br><br>Mark Yaffe, MD</div>${acts('r'+i)}</div>`};
+const allBtn=(ids,label)=>`<div class="acts"><button type="button" class="sm" data-all="${ids.join(',')}">${label}</button></div>`;
+
+const steps=[];
+steps.push(`<section class="step"><p class="kicker">For Dr. Mark A. Yaffe · about 10 minutes</p><h1>Approve your Google profile plan once, and we’ll handle the rest</h1><p class="lead">One approval lets us keep your three Google Business Profiles active, January to June 2027, without coming back to you every month.</p>
+<div class="facts"><div class="fact"><b>12 posts</b>Two a month on Schaumburg, Buffalo Grove and Elk Grove Village</div><div class="fact"><b>8 replies</b>HIPAA-compliant templates for 1 to 3 star reviews</div><div class="fact"><b>Your call</b>Approve each one, or tell us what to change</div></div>
+<div class="card"><h3>How it runs</h3><ul class="rules"><li>Each post links to a page on your site and never includes a phone number, which is why Google rejected most of the old ones.</li><li>We reply to 1 to 3 star reviews within 2 business days in your voice, signed “Mark Yaffe, MD,” adjusting wording to each review but never adding details about care.</li><li>Reviews about a complication, a safety or legal concern, or anything outside the templates come to your office before we reply.</li><li>We’ll post holiday closures as they come up and update hours on all three profiles.</li></ul></div></section>`);
+steps.push(`<section class="step"><p class="kicker">Posting schedule · part 1 of 2</p><h2>January to March posts</h2><p class="lead">Timed to the season and to the blogs we’re publishing.</p>${[0,1,2,3,4,5].map(postCard).join('')}${allBtn([0,1,2,3,4,5].map(i=>'p'+i),'Approve all six')}</section>`);
+steps.push(`<section class="step"><p class="kicker">Posting schedule · part 2 of 2</p><h2>April to June posts</h2><p class="lead">We may swap in a timely post, such as a new service, an award or a community event, in the same tone.</p>${[6,7,8,9,10,11].map(postCard).join('')}${allBtn([6,7,8,9,10,11].map(i=>'p'+i),'Approve all six')}</section>`);
+steps.push(`<section class="step"><p class="kicker">Review replies</p><h2>The HIPAA rules every reply follows</h2><p class="lead">A public reply can’t confirm that someone is a patient, even when the reviewer says so first.</p><div class="card"><ul class="rules">${rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><label class="check"><input type="checkbox" data-k="rules"> I’ve read these rules and agree replies should follow them.</label></div></section>`);
+steps.push(`<section class="step"><p class="kicker">Reply templates · part 1 of 2</p><h2>Wait times, scheduling, billing and communication</h2>${[0,1,2,3].map(replyCard).join('')}${allBtn([0,1,2,3].map(i=>'r'+i),'Approve all four')}</section>`);
+steps.push(`<section class="step"><p class="kicker">Reply templates · part 2 of 2</p><h2>Results, staff, mixed and rating-only reviews</h2>${[4,5,6,7].map(replyCard).join('')}${allBtn([4,5,6,7].map(i=>'r'+i),'Approve all four')}<div class="card"><h3>Reviews that don’t use a template</h3><p>We don’t reply to these until your office has seen them: mentions of a complication or injury, safety or legal concerns, threats, reviews containing personal health details, or anything that looks like spam or the wrong practice.</p></div></section>`);
+steps.push(`<section class="step"><p class="kicker">Sign-off</p><h2>Confirm the details and sign</h2><div class="card">
+<div class="q"><label for="phone">Office phone number to use in replies</label><input type="text" id="phone" data-k="phone" placeholder="${PHONE}"></div>
+<div class="q"><label for="avoid">Topics or wording to avoid in posts <span class="hint">Optional</span></label><textarea id="avoid" data-k="avoid"></textarea></div>
+<div class="q"><label for="name">Approved by</label><input type="text" id="name" data-k="name" autocomplete="name"></div>
+<div class="q"><label for="date">Date</label><input type="text" id="date" data-k="date"></div></div></section>`);
+steps.push(`<section class="step"><p class="kicker">Review and send</p><h2>Send your approval to PracticeBeat</h2><div class="sum" id="sum"></div>
+<div class="card"><div class="send"><button class="primary" id="email" type="button">Copy decisions and open email</button><button id="dl" type="button">Download decisions as a file</button><button id="copy" type="button">Copy decisions only</button></div>
+<p class="msg" id="msg" role="status"></p><p class="hint">Send to <span class="addr">${esc(TO)}</span>. If your email doesn’t open, paste the copied decisions into a new email, or attach the downloaded file.</p></div><div class="card rev" id="rev"></div></section>`);
+
+const root=document.getElementById('steps');root.innerHTML=steps.join('');
+const els=[...root.querySelectorAll('.step')];
+if(!data.date)data.date=new Date().toLocaleDateString();
+if(!data.phone)data.phone=PHONE;
+let cur=0;try{cur=Math.min(+localStorage.getItem(KEY+'-step')||0,els.length-1)}catch(e){}
+
+root.querySelectorAll('[data-k]').forEach(el=>{
+  const k=el.dataset.k;
+  if(el.type==='checkbox')el.checked=!!data[k];else if(data[k])el.value=data[k];
+  el.addEventListener(el.type==='checkbox'?'change':'input',()=>{data[k]=el.type==='checkbox'?el.checked:el.value;save()});
+});
+function paint(id){const it=document.getElementById('it-'+id);if(!it)return;const v=data['d-'+id];
+  it.classList.toggle('ok',v==='ok');it.classList.toggle('chg',v==='chg');
+  document.getElementById('st-'+id).textContent=v==='ok'?'✓ Approved':v==='chg'?'Change requested':''}
+function decide(id,v){data['d-'+id]=v;paint(id);save()}
+[...posts.keys()].forEach(i=>paint('p'+i));[...replies.keys()].forEach(i=>paint('r'+i));
+root.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ok)decide(b.dataset.ok,'ok');
+  if(b.dataset.chg){decide(b.dataset.chg,'chg');const n=document.getElementById('n-'+b.dataset.chg);if(n)n.focus()}
+  if(b.dataset.all)b.dataset.all.split(',').forEach(id=>decide(id,'ok'));
+});
+let t;function save(){try{localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(KEY+'-step',cur)}catch(e){}
+  const s=document.getElementById('saved');s.textContent='Saved';clearTimeout(t);t=setTimeout(()=>s.textContent='',1600)}
+
+const status=id=>data['d-'+id]==='ok'?'Approved':data['d-'+id]==='chg'?'Change requested':'No decision yet';
+const noteOf=id=>(data['n-'+id]||'').trim();
+function text(){
+  const L=['Dr. Mark A. Yaffe: Google profile plan approval','Sent '+new Date().toLocaleDateString(),'','== Posting schedule, Jan to Jun 2027 =='];
+  posts.forEach((p,i)=>{L.push(`${p[0]}: ${p[1]} — ${status('p'+i)}`);if(data['d-p'+i]==='chg')L.push('  Change: '+(noteOf('p'+i)||'(no details)'))});
+  L.push('','== HIPAA rules ==','Agreed: '+(data.rules?'Yes':'Not confirmed'),'','== Review reply templates ==');
+  replies.forEach((r,i)=>{L.push(`${r[0]} — ${status('r'+i)}`);if(data['d-r'+i]==='chg')L.push('  Change: '+(noteOf('r'+i)||'(no details)'))});
+  L.push('','== Sign-off ==','Phone for replies: '+((data.phone||'').trim()||'(not given)'),'Avoid in posts: '+((data.avoid||'').trim()||'(none)'),'Approved by: '+((data.name||'').trim()||'(not signed)'),'Date: '+((data.date||'').trim()||'(none)'));
+  return L.join('\n');
+}
+function review(){
+  const ids=[...posts.keys()].map(i=>'p'+i).concat([...replies.keys()].map(i=>'r'+i));
+  const ok=ids.filter(id=>data['d-'+id]==='ok').length,ch=ids.filter(id=>data['d-'+id]==='chg').length,pe=ids.length-ok-ch;
+  document.getElementById('sum').innerHTML=`<div><b>${ok}</b>approved</div><div><b>${ch}</b>changes</div><div><b>${pe}</b>no decision</div>`;
+  const line=(id,label)=>{const v=data['d-'+id],c=v==='ok'?'okt':v==='chg'?'chgt':'pend';return `<p class="${c}"><b>${esc(label)}</b>: ${esc(status(id))}${v==='chg'&&noteOf(id)?' · '+esc(noteOf(id)):''}</p>`};
+  const r=['<h3>Posts</h3>'];posts.forEach((p,i)=>r.push(line('p'+i,p[0]+': '+p[1])));
+  r.push(`<h3>HIPAA rules</h3><p class="${data.rules?'okt':'pend'}">${data.rules?'Agreed':'Not confirmed yet'}</p><h3>Reply templates</h3>`);replies.forEach((x,i)=>r.push(line('r'+i,x[0])));
+  r.push(`<h3>Sign-off</h3><p>Phone: ${esc((data.phone||'').trim()||'not given')}</p><p>Approved by: ${esc((data.name||'').trim()||'not signed yet')} · ${esc((data.date||'').trim())}</p>`);
+  document.getElementById('rev').innerHTML=r.join('');
+}
+function show(i){
+  cur=Math.max(0,Math.min(i,els.length-1));
+  els.forEach((e,n)=>e.classList.toggle('on',n===cur));
+  document.getElementById('bar').style.width=(cur/(els.length-1)*100)+'%';
+  document.getElementById('count').textContent=cur===0?'Welcome':cur===els.length-1?'Review':`Step ${cur} of ${els.length-2}`;
+  document.getElementById('back').style.visibility=cur===0?'hidden':'visible';
+  const n=document.getElementById('next');n.style.display=cur===els.length-1?'none':'';n.textContent=cur===0?'Start':cur===els.length-2?'Review my decisions':'Next';
+  if(cur===els.length-1)review();
+  try{localStorage.setItem(KEY+'-step',cur)}catch(e){}
+  window.scrollTo({top:0});
+}
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+document.getElementById('back').addEventListener('click',()=>show(cur-1));
+const msg=m=>{document.getElementById('msg').textContent=m};
+async function copy(){try{await navigator.clipboard.writeText(text());return true}catch(e){return false}}
+document.getElementById('copy').addEventListener('click',async()=>{msg(await copy()?'Decisions copied. Paste them into an email to '+TO+'.':'Copy didn’t work here. Use Download instead.')});
+document.getElementById('email').addEventListener('click',async()=>{
+  const ok=await copy(),body=text();
+  const short=body.length<1800?body:'My decisions are pasted below (or attached).\n\n';
+  location.href=`mailto:${TO}?subject=${encodeURIComponent('Dr. Yaffe Google profile approval')}&body=${encodeURIComponent(short)}`;
+  msg(ok?'Your decisions are copied. If the email is empty, paste them in before sending.':'If your email didn’t open, use Download and attach the file.');
+});
+document.getElementById('dl').addEventListener('click',()=>{
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain'}));a.download='Dr-Yaffe-Google-profile-approval.txt';document.body.appendChild(a);a.click();a.remove();msg('Downloaded. Attach the file to an email to '+TO+'.')}
+  catch(e){msg('Download isn’t available here. Use Copy instead.')}
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+show(cur);
+}
+</script>
+</body>
+</html>
